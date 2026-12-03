@@ -25,9 +25,9 @@ npm run start        # 以生产构建启动，端口 3311
 
 ```bash
 npm run typecheck    # tsc --noEmit
-npm test             # vitest run，单元测试 16 条
+npm test             # vitest run，单元测试 17 条
 npm run build        # 生产构建（端到端测试的前置条件）
-npm run test:e2e     # playwright test，端到端用例 10 条
+npm run test:e2e     # playwright test，端到端用例 12 条（含 SSR 初始 HTML 校验 2 条）
 ```
 
 `npm run test:e2e` 会自行拉起 `next start`（Playwright 的 webServer），跑完自动关闭。
@@ -107,9 +107,10 @@ docs/evidence/                4 档画面
 | --- | --- | --- |
 | 依赖安装 | 240 个包，退出码 0 | `docs/checks/npm-install.log` |
 | 类型检查 | 0 错误，退出码 0 | `docs/checks/typecheck.log` |
-| 单元测试 | 5 个文件 16 条全部通过 | `docs/checks/unit-test.log` |
-| 生产构建 | 5 个页面静态生成，退出码 0 | `docs/checks/build.log` |
-| 端到端测试 | 10 条全部通过 | `docs/checks/e2e.log` |
+| 单元测试 | 5 个文件 17 条全部通过 | `docs/checks/unit-test.log` |
+| 生产构建 | 静态页生成 5/5，退出码 0 | `docs/checks/build.log` |
+| 端到端测试 | 12 条全部通过 | `docs/checks/e2e.log` |
+| SSR 初始 HTML | 富文本区 `script` 计数 0，注入标记 0 命中 | `docs/checks/ssr-html.json` |
 | 验收对照 | 逐项期望与实测见文件 | `docs/checks/ac-states.log` |
 
 ## 已知限制

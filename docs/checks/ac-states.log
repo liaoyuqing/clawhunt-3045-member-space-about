@@ -17,3 +17,6 @@ SC2 | 无链接伙伴 | 不可点击、不进 Tab 序列 | SPAN、cursor default
 SC3 | 底部预约入口 | 展开表单、未填完不可提交、提交出确认文案 | 按钮 t-is-disabled → 填完可提交 → 确认文案可见 | docs/checks/e2e.log
 SC4 | 静态生成 | /about 构建期预渲染，revalidate 3600 | initialRevalidateSeconds 3600，路由标记 Static | docs/checks/prerender-manifest.txt
 SC5 | 页面横向溢出 | 375px 下文档不出现横向滚动 | body.scrollWidth 375 = viewportWidth 375 | docs/checks/layout-375.json
+AC3 | 服务端初始 HTML（构建产物） | 富文本区 script 计数为 0 | 0；全文 14 个框架 script 均不在富文本区 | docs/checks/ssr-html.json；tests/e2e/ssr-html.spec.ts
+AC3 | 服务端初始 HTML 的注入标记 | 不含 __brandStoryInjected / onerror / javascript: | 0 / 0 / 0 命中 | docs/checks/ssr-html.json
+AC3 | 反向对照（SSR 用例内） | 同一份 mock 原文确实带三处注入 | script 1、onerror 1、javascript: 1 | docs/checks/e2e.log
