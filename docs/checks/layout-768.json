@@ -1,0 +1,10 @@
+{
+  "width": 768,
+  "timelineFlow": "row",
+  "timelineOverflowX": "visible",
+  "timelineScrollWidth": 720,
+  "timelineClientWidth": 720,
+  "valueColumns": 2,
+  "bodyScrollWidth": 768,
+  "viewportWidth": 768
+}

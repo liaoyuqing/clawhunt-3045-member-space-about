@@ -1,0 +1,67 @@
+:root {
+  --paper: #f6f4ef;
+  --card: #ffffff;
+  --ink: #16211f;
+  --ink-soft: #475854;
+  --line: #e3ddd2;
+  --accent: #0f6b5c;
+  --accent-soft: #d8e8e3;
+  --accent-2: #c2703a;
+  --radius: 18px;
+  --shell: 1180px;
+  --td-brand-color: #0f6b5c;
+  --td-brand-color-hover: #0c574b;
+  --td-brand-color-focus: #d8e8e3;
+  --td-brand-color-active: #0a463d;
+  --td-brand-color-disabled: #b7cfc9;
+  --td-brand-color-light: #e6f1ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+}
+
+.home {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+.home h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  margin: 12px 0 20px;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+
+.home p {
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.home__link {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #f6f4ef;
+  text-decoration: none;
+}

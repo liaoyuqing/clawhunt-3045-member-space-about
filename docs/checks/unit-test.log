@@ -1,0 +1,19 @@
+﻿
+> member-space-about@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 E:/AI接单/Clawhunt-4/delivery/work/3045/repo
+
+ ✓ tests/unit/sanitize.test.ts (6 tests) 46ms
+ ✓ tests/unit/partner-wall.test.tsx (3 tests) 88ms
+ ✓ tests/unit/values-grid.test.tsx (2 tests) 89ms
+ ✓ tests/unit/brand-story.test.tsx (3 tests) 166ms
+ ✓ tests/unit/timeline.test.tsx (3 tests) 490ms
+   ✓ Timeline 键盘可达性 > 按 Tab 依次把焦点交给每个节点  303ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  01:16:29
+   Duration  8.20s (transform 350ms, setup 1.22s, collect 1.54s, tests 879ms, environment 5.82s, prepare 1.08s)
+

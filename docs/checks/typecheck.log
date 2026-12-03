@@ -1,0 +1,4 @@
+﻿
+> member-space-about@1.0.0 typecheck
+> tsc --noEmit
+

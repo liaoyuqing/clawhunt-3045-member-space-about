@@ -1,0 +1,9 @@
+构建产物 .next/prerender-manifest.json 中 /about 的条目（节选）：
+{
+  "srcRoute": "/about",
+  "initialRevalidateSeconds": 3600,
+  "dataRoute": "/about.rsc"
+}
+
+说明：initialRevalidateSeconds = 3600 表示该页在构建期预渲染后按小时再生成。
+构建输出中 /about 标记为 ○ (Static)，表示构建期静态生成。

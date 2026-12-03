@@ -1,0 +1,19 @@
+AC | 状态项 | 期望 | 实测 | 证据文件
+AC1 | 时间线 1280px 布局 | grid-auto-flow 为 column，容器可横向滚动 | column；overflow-x auto；scrollWidth 1524 > clientWidth 1132 | docs/checks/layout-1280.json；docs/evidence/capture-1280.png
+AC1 | 时间线 375px 布局 | 纵向列表，无横向溢出 | row；overflow-x visible；scrollWidth 335 = clientWidth 335 | docs/checks/layout-375.json；docs/evidence/capture-375.png
+AC1 | 768px 断点边界 | 仍为纵向列表 | row；scrollWidth 720 = clientWidth 720 | docs/checks/layout-768.json；docs/evidence/capture-768.png
+AC1 | 1024px 断点边界 | 已切换为横向 | column；scrollWidth 1524 > clientWidth 976 | docs/checks/layout-1024.json；docs/evidence/capture-1024.png
+AC2 | Tab 焦点序列 | 6 个节点按顺序获得焦点 | 2017→2018→2020→2022→2024→2026，6/6 命中 | docs/checks/e2e.log
+AC2 | 焦点可读内容 | aria-label 同时包含年份与标题 | 6/6 条 aria-label 命中 | docs/checks/e2e.log
+AC2 | 焦点可见性 | 聚焦 2026 后节点完整落在轨道可视区 | 节点矩形完全位于轨道矩形内 | docs/checks/e2e.log
+AC3 | script 标签 | 品牌故事容器内 script 计数为 0 | 0 | docs/checks/e2e.log
+AC3 | 其它注入片段 | img 0、onerror 0、javascript: 0 | 0 / 0 / 0 | docs/checks/e2e.log
+AC3 | 静态 HTML 兜底 | 构建产物内同样不含注入片段 | about.html 中 script 0、img 0、无注入字符串 | docs/checks/build.log
+AC3 | 反向对照 | 未清洗原文确实带注入片段 | 含 <script、onerror、javascript: 三处 | docs/checks/unit-test.log
+SC1 | 价值观栅格列数 | 1280/768/375 分别为 3/2/1 列 | 3 / 2 / 1 | docs/checks/layout-1280.json、layout-768.json、layout-375.json
+SC2 | 伙伴 logo 默认态 | 灰度显示 | filter: grayscale(1) opacity(0.68) | docs/checks/e2e.log
+SC2 | 伙伴 logo 悬停态 | 恢复彩色 | filter 不含 grayscale(1) | docs/checks/e2e.log
+SC2 | 无链接伙伴 | 不可点击、不进 Tab 序列 | SPAN、cursor default、点击后 URL 不变 | docs/checks/e2e.log
+SC3 | 底部预约入口 | 展开表单、未填完不可提交、提交出确认文案 | 按钮 t-is-disabled → 填完可提交 → 确认文案可见 | docs/checks/e2e.log
+SC4 | 静态生成 | /about 构建期预渲染，revalidate 3600 | initialRevalidateSeconds 3600，路由标记 Static | docs/checks/prerender-manifest.txt
+SC5 | 页面横向溢出 | 375px 下文档不出现横向滚动 | body.scrollWidth 375 = viewportWidth 375 | docs/checks/layout-375.json
