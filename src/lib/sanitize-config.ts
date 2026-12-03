@@ -12,6 +12,9 @@ export const SANITIZE_OPTIONS: Config = {
   FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form", "input", "img", "svg", "math"],
   FORBID_ATTR: ["onerror", "onload", "onclick", "onfocus", "onmouseover", "style", "srcset"],
   ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|\/(?!\/)|#)/i,
+  /* 收紧 URI 正则后，非 URI 属性的取值（如 target="_blank"）同样会过这道正则，
+     "_blank" 不匹配就会被丢；声明 target 不是 URI 属性，保住它，后面的钩子才能补 rel。 */
+  ADD_URI_SAFE_ATTR: ["target"],
   KEEP_CONTENT: true,
 };
 

@@ -1,0 +1,14 @@
+[PASS] 01 基础 .timeline__track 为行流向（窄屏纵向）
+[PASS] 02 基础 .timeline__track 不是列流向
+[FAIL] 03 lg 断点 .timeline__track 改为列流向（宽屏横向同排）
+[PASS] 04 lg 断点声明列宽 minmax(240px, 1fr)
+[PASS] 05 lg 断点允许横向滚动 overflow-x: auto
+[PASS] 06 窄屏断点没有把时间线改成列流向（无反向写法）
+[FAIL] 07 lg 断点没有把时间线改回行流向（无反向写法）
+[PASS] 08 价值观栅格基础为单列
+[PASS] 09 价值观栅格 768px 起为两列
+[PASS] 10 价值观栅格 1024px 起为三列
+[PASS] 11 品牌故事区块存在且带 data-testid
+[PASS] 12 品牌故事在页面里经 sanitizeRichText 清洗后渲染
+RESULT: layout contract FAILED (2/12)
+EXIT=1

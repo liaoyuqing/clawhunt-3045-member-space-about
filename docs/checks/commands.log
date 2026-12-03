@@ -1,5 +1,14 @@
-﻿install | npm ci | EXIT=0
-typecheck | npm run typecheck | EXIT=0
-unit | npm test | EXIT=0
-build | npm run build | EXIT=0
-e2e | npx playwright test | EXIT=0
+# 本机实测 2026-12-04
+npm ci                           EXIT=
+System.Object[]
+npm run typecheck                EXIT=
+System.Object[]
+npx vitest run                   EXIT=
+System.Object[]
+npm run build                    EXIT=
+System.Object[]
+node scripts/check-layout.mjs    EXIT=
+System.Object[]
+npx playwright test              EXIT=
+e2e.log EXIT=0
+0

@@ -25,13 +25,16 @@ npm run start        # 以生产构建启动，端口 3311
 
 ```bash
 npm run typecheck    # tsc --noEmit
-npm test             # vitest run，单元测试 17 条
+npm test             # vitest run，单元测试 19 条
 npm run build        # 生产构建（端到端测试的前置条件）
 npm run test:e2e     # playwright test，端到端用例 12 条（含 SSR 初始 HTML 校验 2 条）
+npm run check:layout # 离线排版契约：读源码文本断言断点与清洗入口，12 条判据
 ```
 
 `npm run test:e2e` 会自行拉起 `next start`（Playwright 的 webServer），跑完自动关闭。
 端到端用例同时把 4 档画面写进 `docs/evidence/`，把每档的布局实测值写进 `docs/checks/layout-*.json`。
+时间线用例量的是节点 `getBoundingClientRect()`：1280 下 6 个节点 top 最大差小于 2px 且 left 递增，
+375 下 left 最大差小于 2px 且 top 递增，再叠 `grid-auto-flow` 与 `overflow-x` 作补充判据。
 
 ## 断点约定
 
@@ -43,6 +46,8 @@ npm run test:e2e     # playwright test，端到端用例 12 条（含 SSR 初始
 
 时间线在 lg 档改的是 `grid-auto-flow`（`row` 变 `column`）加 `overflow-x: auto`，
 容器宽度不够时出现横向滚动条；节点获得焦点时调用 `scrollIntoView` 把它带回可视区。
+`npm run check:layout` 不启浏览器，直接解析 `about.css` 的大括号结构，
+12 条判据覆盖两档流向、列宽、横向滚动与价值观三档列数，全过打印 `RESULT: layout contract OK (12/12)`。
 
 ## 接口契约（本单用 mock）
 
@@ -64,10 +69,12 @@ GET /api/v1/sites/{site_id}/about
 1. 接口返回的 `brand_story_html` 视为已清洗一轮，但 mock 里故意保留了三处漏网注入：
    `<script>`、带 `onerror` 的 `<img>`、`href` 为 `javascript:` 的 `<a>`。
 2. 构建期：`src/lib/sanitize.ts` 调 isomorphic-dompurify 清洗，静态 HTML 与 RSC 载荷里都不含注入节点。
-3. 浏览器：`src/components/brand-story.tsx` 挂载后再用 `src/lib/sanitize-browser.ts` 清洗一次，
-   `dompurify` 随应用打包，运行时不请求任何外部脚本。
+3. 浏览器：`src/components/brand-story.tsx` 在渲染期用 `useMemo` 调 `src/lib/sanitize-browser.ts` 再洗一次
+   （输入已是净化版，结果同态幂等，因此没有挂载后替换带来的闪动），`dompurify` 随应用打包，运行时不请求外部脚本。
 4. 白名单在 `src/lib/sanitize-config.ts`：只放行排版类标签，`script/style/iframe/form/img/svg` 与
    全部事件属性拒绝，链接协议限制在 http、https、mailto、tel、站内锚点。
+5. `src/lib/sanitize-hook.ts` 在 `afterSanitizeAttributes` 钩子里给带 `target` 的链接补
+   `rel="noopener noreferrer"`（构建期与浏览器端共用），不带 `target` 的链接不被强加。
 
 ## 无障碍
 

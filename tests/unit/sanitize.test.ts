@@ -48,4 +48,16 @@ describe("品牌故事富文本清洗", () => {
     expect(clean).not.toContain("__brandStoryInjected");
     expect(clean).toContain("合序空间");
   });
+
+  it("带 target 的链接强制补 rel=noopener noreferrer", () => {
+    const clean = sanitizeRichText('<p><a href="https://example.com/x" target="_blank">外链</a></p>');
+    expect(clean).toContain('target="_blank"');
+    expect(clean).toContain('rel="noopener noreferrer"');
+  });
+
+  it("不带 target 的链接不被强加 rel", () => {
+    const clean = sanitizeRichText('<p><a href="/visit">站内</a></p>');
+    expect(clean).not.toContain("noopener");
+    expect(clean).not.toContain("noreferrer");
+  });
 });
